@@ -73,7 +73,7 @@ bindsym $mod+Shift+b exec pkill -SIGUSR1 waybar
 bindsym $mod+Shift+d exec udiskie --appindicator
 bindsym $mod+Shift+p exec password-store.sh
 bindsym $mod+Shift+r exec remmina -i
-bindsym $mod+Shift+s exec pkill wshowkeys || wshowkeys
+bindsym $mod+Shift+s exec pidof -q wshowkeys && pkill wshowkeys || wshowkeys
 bindsym $mod+Shift+u exec pick-emoji.sh
 bindsym $mod+Shift+v exec mpv -- "$(wl-paste)"
 
