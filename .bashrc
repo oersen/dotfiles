@@ -35,12 +35,12 @@ hstclr() {
 
     if [ -n "$1" ]; then
         for pattern in "$@"; do
-            for number in $(history | awk -v "p=$pattern" '$0 ~ p { print $1 }' | sort -nr); do
+            for number in $(history | perl -sne 'print "$1\n" if /^\s*(\d+).*]\s+.*$pattern.*/i' -- -pattern="$pattern" | sort -nr); do
                 history -d "$number"
             done
         done
     else
-        for number in $(history | perl -ne 's/\s+$//; s/(^\d+).*]\s+//; print "$1\n" if $cmdline{$_}++' | sort -nr); do
+        for number in $(history | perl -ne 's/\s+$//; s/^\s*(\d+).*]\s+//; print "$1\n" if $cmdline{$_}++' | sort -nr); do
             history -d "$number"
         done
     fi
