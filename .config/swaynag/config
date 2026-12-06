@@ -1,5 +1,5 @@
 dismiss-button=⬜
-font=sans-serif 11
+font=monospace 9
 
 [error]
 background=1c1c1c
@@ -7,6 +7,7 @@ border=bcbcbc
 border-bottom=bcbcbc
 button-background=1c1c1c
 button-text=bcbcbc
+details-background=6c6c6c
 text=bcbcbc
 
 [warning]
@@ -15,4 +16,5 @@ border=bcbcbc
 border-bottom=bcbcbc
 button-background=262626
 button-text=bcbcbc
+details-background=6c6c6c
 text=bcbcbc
