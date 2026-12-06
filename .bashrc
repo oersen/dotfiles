@@ -40,7 +40,7 @@ hstclr() {
             done
         done
     else
-        for number in $(history | perl -ne 's/\s+$//; s/^\s*(\d+).*]\s+//; print "$1\n" if $cmdline{$_}++' | sort -nr); do
+        for number in $(history | tac | perl -ne 's/\s+$//; s/^\s*(\d+).*]\s+//; print "$1\n" if $cmdline{$_}++' | sort -nr); do
             history -d "$number"
         done
     fi
